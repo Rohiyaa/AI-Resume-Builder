@@ -1,0 +1,222 @@
+# ==============================================================================
+# CareerForge AI (.gitignore)
+# Comprehensive gitignore for Python Backend, Vite React Frontend, 
+# Flutter Mobile App, Chrome Extension, OS, IDEs, and Security Credentials.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Credentials, API Keys, Secrets & Environment Variables
+# ------------------------------------------------------------------------------
+# Environment files
+.env
+.env.*
+*.env
+# Ensure templates and examples are tracked
+!.env.example
+!.env.template
+!*.example
+
+# Private Keys, Certificates, and Keystores
+*.pem
+*.key
+*.pkcs12
+*.pfx
+*.p12
+*.crt
+*.cert
+*.cer
+*.jks
+*.keystore
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+
+# Mobile & Cloud Service Credentials
+key.properties
+local.properties
+google-services.json
+GoogleService-Info.plist
+*credentials*.json
+*secret*.json
+client_secret*.json
+service-account*.json
+token.json
+oauth-credentials.json
+.aws/
+aws_credentials
+.azure/
+gcp_credentials*.json
+
+# ------------------------------------------------------------------------------
+# 2. Virtual Environments & Package Managers
+# ------------------------------------------------------------------------------
+# Python Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+*.venv/
+.conda/
+.miniconda/
+
+# Node Package Manager dependencies
+node_modules/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# ------------------------------------------------------------------------------
+# 3. Python Backend & Build Artifacts
+# ------------------------------------------------------------------------------
+# Bytecode and runtime caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Packaging / Distribution
+build/
+develop-eggs/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+
+# ------------------------------------------------------------------------------
+# 4. Frontend (Vite / React / TypeScript) & Build Outputs
+# ------------------------------------------------------------------------------
+frontend/dist/
+frontend/dist-ssr/
+.vite/
+*.tsbuildinfo
+.eslintcache
+.parcel-cache/
+
+# General build dist (preserving extension source files)
+dist/
+!extension/dist/
+!extension/dist/**
+
+# ------------------------------------------------------------------------------
+# 5. Flutter & Mobile App (Android / iOS / Desktop)
+# ------------------------------------------------------------------------------
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+
+# Mobile build directories
+app/build/
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/.gradle/
+android/captures/
+ios/Flutter/.last_build_id
+ios/Pods/
+ios/.symlinks/
+
+# Mobile symbols and maps
+app.*.symbols
+app.*.map.json
+*.apk
+*.ap_
+*.aab
+
+# ------------------------------------------------------------------------------
+# 6. Databases, Runtime Data & Uploads
+# ------------------------------------------------------------------------------
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+data/*.db
+backend/data/*.db
+
+# ------------------------------------------------------------------------------
+# 7. Logs & Temporary Files
+# ------------------------------------------------------------------------------
+*.log
+logs/
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.tmp
+*.temp
+tmp/
+temp/
+
+# ------------------------------------------------------------------------------
+# 8. IDEs, Editors & Developer Tools
+# ------------------------------------------------------------------------------
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# JetBrains (IntelliJ, Android Studio, PyCharm, WebStorm)
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Visual Studio
+*.suo
+*.user
+*.userosv
+*.sln.docstates
+
+# Vim / Emacs
+*.swp
+*.swo
+*~
+\#*\#
+
+# ------------------------------------------------------------------------------
+# 9. Operating System Artifacts
+# ------------------------------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+.Trash-*
