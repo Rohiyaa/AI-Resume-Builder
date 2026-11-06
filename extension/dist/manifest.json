@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "CareerForge AI - Resume Builder & Job Tracker",
+  "version": "1.0.0",
+  "description": "Extracts job postings from any webpage, determines job details via local LLMs, generates tailored resumes, and tracks applications.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://localhost:8005/*",
+    "http://127.0.0.1:8005/*",
+    "http://localhost:11434/*",
+    "http://127.0.0.1:11434/*",
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CareerForge AI",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
