@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerForge AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="extension-container">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">CareerForge<span class="brand-accent">AI</span></span>
+          <span class="brand-sub">ATS Resume Builder</span>
+        </div>
+      </div>
+      <div class="header-status">
+        <span id="backendBadge" class="status-pill dot-pending" title="Backend: Checking...">API</span>
+        <span id="ollamaBadge" class="status-pill dot-pending" title="Ollama: Checking...">LLM</span>
+        <button id="userBtn" class="icon-btn" title="Account / Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="tab-generator">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Resume Generator
+      </button>
+      <button class="nav-tab" data-tab="tab-analytics">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Tracker & Stats
+      </button>
+      <button class="nav-tab" data-tab="tab-settings">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Config
+      </button>
+    </nav>
+
+    <!-- Main Content Body -->
+    <main class="content-body">
+      <!-- TAB 1: RESUME GENERATOR -->
+      <section id="tab-generator" class="tab-pane active">
+        <!-- Scanning Indicator -->
+        <div id="scanningBox" class="scan-card">
+          <div class="spinner"></div>
+          <div class="scan-text">
+            <span class="scan-title">Analyzing active tab...</span>
+            <span id="scanSubtitle" class="scan-sub">Inspecting page structure and querying LLM</span>
+          </div>
+        </div>
+
+        <!-- ERROR / NON-JOB NOTICE -->
+        <div id="noJobAlert" class="alert-card alert-warning hidden">
+          <div class="alert-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <div class="alert-content">
+            <h3 class="alert-title">No Job Found</h3>
+            <p id="noJobMsg" class="alert-desc">The current webpage does not appear to contain an active job description or posting.</p>
+            <div class="alert-actions">
+              <button id="manualInputBtn" class="btn btn-secondary btn-sm">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                Paste Job Manually
+              </button>
+              <button id="rescanBtn" class="btn btn-ghost btn-sm">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                Re-scan Tab
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- JOB DETECTED & EDIT FORM -->
+        <div id="jobFormBox" class="job-form hidden">
+          <div class="detected-badge">
+            <span class="badge-tag badge-success">✓ Job Detected</span>
+            <span id="confidencePill" class="badge-tag badge-muted">Confidence: 95%</span>
+            <button id="toggleDetailsBtn" class="btn-text-link">View Page Info</button>
+          </div>
+
+          <div id="pageMetaInfo" class="meta-preview hidden">
+            <div class="meta-row"><span class="meta-lbl">URL:</span> <span id="metaUrl" class="meta-val"></span></div>
+            <div class="meta-row"><span class="meta-lbl">Page Title:</span> <span id="metaTitle" class="meta-val"></span></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group col-6">
+              <label for="companyInput">Company Name *</label>
+              <input type="text" id="companyInput" placeholder="e.g. Stripe, Google, Startup">
+            </div>
+            <div class="form-group col-6">
+              <label for="positionInput">Position / Role *</label>
+              <input type="text" id="positionInput" placeholder="e.g. Senior Backend Engineer">
+            </div>
+            <div class="form-group col-6">
+              <label for="dateInput">Application Date</label>
+              <input type="date" id="dateInput">
+            </div>
+            <div class="form-group col-6">
+              <label for="templateSelect">Resume Template</label>
+              <select id="templateSelect">
+                <option value="technical" selected>Technical Resume</option>
+                <option value="minimal_ats">Minimal ATS</option>
+                <option value="modern">Modern Professional</option>
+                <option value="compact">Compact One-Page</option>
+                <option value="executive">Executive Leadership</option>
+                <option value="graduate">Graduate / Internship</option>
+                <option value="experienced">Experienced Professional</option>
+              </select>
+            </div>
+            <div class="form-group col-6">
+              <label for="locationInput">Location</label>
+              <input type="text" id="locationInput" placeholder="e.g. Remote, Bengaluru">
+            </div>
+            <div class="form-group col-6">
+              <label for="empTypeSelect">Employment Type</label>
+              <select id="empTypeSelect">
+                <option value="Full-time">Full-time</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Contract">Contract</option>
+                <option value="Internship">Internship</option>
+              </select>
+            </div>
+            <div class="form-group col-12">
+              <div class="label-with-action">
+                <label for="jdInput">Job Description & Requirements *</label>
+                <span id="jdWordCount" class="char-count">0 words</span>
+              </div>
+              <textarea id="jdInput" rows="5" placeholder="Job specifications, responsibilities, and qualifications..."></textarea>
+            </div>
+          </div>
+
+          <!-- Generation Call To Action -->
+          <button id="generateBtn" class="btn btn-primary btn-block btn-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Generate Tailored Resume
+          </button>
+        </div>
+
+        <!-- GENERATION IN PROGRESS -->
+        <div id="genProgressBox" class="progress-box hidden">
+          <div class="spinner-large"></div>
+          <h3 class="progress-title">Crafting Your Tailored Resume...</h3>
+          <p id="progressSubtitle" class="progress-sub">Analyzing JD keywords & required skills...</p>
+          <div class="progress-steps">
+            <div id="step1" class="step-item step-done">✓ Job Description Analyzed</div>
+            <div id="step2" class="step-item step-active">Selecting Relevant Projects & Skills</div>
+            <div id="step3" class="step-item">Structuring ATS Document</div>
+          </div>
+        </div>
+
+        <!-- GENERATED RESUME & LIVE TEMPLATE SWITCHER VIEW -->
+        <div id="resumeResultBox" class="result-box hidden">
+          <div class="success-banner">
+            <div class="success-icon">✓</div>
+            <div>
+              <h3 class="success-title">Tailored Resume Ready!</h3>
+              <p class="success-desc">Application tracked in SQLite/MySQL database & Analytics</p>
+            </div>
+          </div>
+
+          <!-- Template Switcher Bar -->
+          <div class="template-bar">
+            <label for="switchTemplateSelect" class="template-lbl">Template Layout:</label>
+            <select id="switchTemplateSelect" class="template-dropdown">
+              <option value="technical">Technical Resume</option>
+              <option value="minimal_ats">Minimal ATS</option>
+              <option value="modern">Modern Professional</option>
+              <option value="compact">Compact One-Page</option>
+              <option value="executive">Executive Leadership</option>
+              <option value="graduate">Graduate / Internship</option>
+              <option value="experienced">Experienced Professional</option>
+            </select>
+            <span id="tplSwitchSpinner" class="spinner-inline hidden"></span>
+          </div>
+
+          <!-- Action Buttons Bar -->
+          <div class="export-actions">
+            <button id="downloadPdfBtn" class="btn btn-secondary btn-sm" title="Download PDF with clickable links">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              PDF Export
+            </button>
+            <button id="downloadDocxBtn" class="btn btn-secondary btn-sm" title="Download Editable DOCX">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              DOCX Export
+            </button>
+            <button id="openWebAppBtn" class="btn btn-primary btn-sm" title="Open full editor in Web App">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Open Web App ↗
+            </button>
+          </div>
+
+          <!-- Application Tracking Status Bar -->
+          <div class="tracking-bar">
+            <span class="tracking-lbl">Tracked Status:</span>
+            <select id="appStatusSelect" class="status-dropdown">
+              <option value="Draft">Draft</option>
+              <option value="Ready to Apply">Ready to Apply</option>
+              <option value="Applied">Applied (Updates Streak 🔥)</option>
+              <option value="Assessment">Assessment</option>
+              <option value="Interview">Interview</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Withdrawn">Withdrawn</option>
+            </select>
+            <button id="markAppliedBtn" class="btn btn-ghost btn-xs">Mark as Applied</button>
+          </div>
+
+          <!-- Selection Rationale Box -->
+          <details id="rationaleAccordion" class="rationale-box">
+            <summary class="rationale-summary">View AI Project & Skill Selection Rationale</summary>
+            <div id="rationaleContent" class="rationale-body"></div>
+          </details>
+
+          <!-- Live Resume Visual Preview -->
+          <div class="preview-header">
+            <span>Live Formatted Preview</span>
+            <button id="resetViewBtn" class="btn-text-link">← Scan Another Job</button>
+          </div>
+          <div id="resumePreviewContainer" class="resume-preview modern">
+            <!-- Dynamically rendered -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ANALYTICS & APPLICATIONS -->
+      <section id="tab-analytics" class="tab-pane hidden">
+        <div class="analytics-header">
+          <h3 class="pane-title">Application Tracker & Activity</h3>
+          <p class="pane-sub">Syncs directly with CareerForge backend database</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span id="statResumes" class="stat-val">0</span>
+            <span class="stat-lbl">Resumes Generated</span>
+          </div>
+          <div class="stat-card">
+            <span id="statApplications" class="stat-val">0</span>
+            <span class="stat-lbl">Applications Tracked</span>
+          </div>
+          <div class="stat-card">
+            <span id="statStreak" class="stat-val">0d</span>
+            <span class="stat-lbl">Application Streak</span>
+          </div>
+          <div class="stat-card">
+            <span id="statCompanies" class="stat-val">0</span>
+            <span class="stat-lbl">Target Companies</span>
+          </div>
+        </div>
+
+        <div class="section-title-bar">
+          <h4>Recent Tracked Applications</h4>
+          <button id="refreshAnalyticsBtn" class="btn-text-link">Refresh</button>
+        </div>
+
+        <div id="applicationsList" class="apps-list">
+          <div class="empty-state">No tracked applications yet. Generate a resume to start tracking!</div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SETTINGS & AUTH -->
+      <section id="tab-settings" class="tab-pane hidden">
+        <div class="settings-header">
+          <h3 class="pane-title">Configuration & Authentication</h3>
+          <p class="pane-sub">Configure backend endpoints and Ollama local server</p>
+        </div>
+
+        <!-- Auth Section -->
+        <div class="card settings-card">
+          <h4 class="card-title">User Account</h4>
+          <div id="loggedInUserBox" class="user-box hidden">
+            <div class="user-avatar" id="userAvatarChar">R</div>
+            <div class="user-info">
+              <span id="userName" class="user-name">Rohit Singh</span>
+              <span id="userEmail" class="user-email">admin@rohit.com</span>
+            </div>
+            <button id="logoutBtn" class="btn btn-ghost btn-sm">Sign Out</button>
+          </div>
+
+          <div id="loginFormBox" class="login-form">
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" value="admin@rohit.com">
+            </div>
+            <div class="form-group">
+              <label for="loginPass">Password</label>
+              <input type="password" id="loginPass" value="12345678">
+            </div>
+            <div class="btn-row">
+              <button id="loginBtn" class="btn btn-primary btn-sm">Sign In</button>
+              <button id="quickAdminLoginBtn" class="btn btn-secondary btn-sm" title="Quick sign-in with default admin credentials">
+                Quick Admin Login
+              </button>
+            </div>
+            <div id="authErrorMsg" class="error-text hidden"></div>
+          </div>
+        </div>
+
+        <!-- Server URLs & Models -->
+        <div class="card settings-card">
+          <h4 class="card-title">Service Endpoints</h4>
+          <div class="form-group">
+            <label for="cfgBackendUrl">Backend API URL</label>
+            <input type="text" id="cfgBackendUrl" value="http://localhost:8005">
+          </div>
+          <div class="form-group">
+            <label for="cfgOllamaUrl">Ollama Server URL</label>
+            <input type="text" id="cfgOllamaUrl" value="http://localhost:11434">
+          </div>
+          <div class="form-group">
+            <label for="cfgModelSelect">Inference Model / Engine</label>
+            <select id="cfgModelSelect">
+              <optgroup label="Local Ollama Models">
+                <option value="llama3.2:3b" selected>llama3.2:3b</option>
+                <option value="granite4.1:3b">granite4.1:3b</option>
+                <option value="qwen2.5:3b">qwen2.5:3b</option>
+                <option value="deepseek-r1:1.5b">deepseek-r1:1.5b</option>
+              </optgroup>
+              <optgroup label="Google Gemini Cloud Models">
+                <option value="gemini-1.5-flash">Gemini 1.5 Flash (Recommended)</option>
+                <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+                <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+                <option value="gemini">Gemini</option>
+              </optgroup>
+            </select>
+          </div>
+          <div id="geminiKeyGroup" class="form-group hidden">
+            <label for="cfgGeminiKey">Gemini API Key (Google AI Studio) *</label>
+            <input type="password" id="cfgGeminiKey" placeholder="Paste Gemini API Key (AIzaSy...)">
+            <div class="btn-row" style="margin-top: 4px; display: flex; align-items: center; gap: 8px;">
+              <button id="testGeminiBtn" class="btn btn-secondary btn-xs" type="button">Check Gemini Status</button>
+              <span id="geminiStatusSpan" style="font-size: 10.5px; font-weight: 600; color: #64748b;">Status: Not Tested</span>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="saveConfigBtn" class="btn btn-secondary btn-sm">Save Config</button>
+            <button id="testConnectionsBtn" class="btn btn-ghost btn-sm">Test Connectivity</button>
+          </div>
+          <div id="connStatusMsg" class="info-text"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
