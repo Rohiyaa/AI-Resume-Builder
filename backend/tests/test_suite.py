@@ -496,7 +496,7 @@ def test_realistic_resume_parsing_and_bullet_stitching_regression():
     Rohit Singh
     rsingh.py@gmail.com | +91-7409210904 | Bengaluru, India
     Portfolio: https://rohiyaa.pythonanywhere.com/about/devinfo/
-    GitHub: https://github.com/RohitSingh-04 | LinkedIn: https://linkedin.com/in/rohiyaa
+    GitHub: https://github.com/Rohiyaa | LinkedIn: https://linkedin.com/in/rohiyaa
 
     PROFESSIONAL EXPERIENCE
     Associate Analyst | Tech Mahindra | Jan 2023 - Present
@@ -544,7 +544,7 @@ def test_realistic_resume_parsing_and_bullet_stitching_regression():
 
     embedded_links = [
         {"text": "Portfolio", "url": "https://rohiyaa.pythonanywhere.com/about/devinfo/"},
-        {"text": "GitHub", "url": "https://github.com/RohitSingh-04"},
+        {"text": "GitHub", "url": "https://github.com/Rohiyaa"},
         {"text": "LinkedIn", "url": "https://linkedin.com/in/rohiyaa"},
         {"text": "Live Project", "url": "https://musivan-frontend.vercel.app"}
     ]
@@ -556,7 +556,7 @@ def test_realistic_resume_parsing_and_bullet_stitching_regression():
     assert parsed.profile.email == "rsingh.py@gmail.com"
     assert "mailto:" not in parsed.profile.email
     assert parsed.profile.portfolio_url == "https://rohiyaa.pythonanywhere.com/about/devinfo/"
-    assert parsed.profile.github_url == "https://github.com/RohitSingh-04"
+    assert parsed.profile.github_url == "https://github.com/Rohiyaa"
     assert parsed.profile.linkedin_url == "https://linkedin.com/in/rohiyaa"
 
     # 2. Experience Verification
@@ -593,7 +593,7 @@ def test_realistic_resume_parsing_and_bullet_stitching_regression():
     assert len(proj1.bullets) == 2
     assert "autonomous data extraction and risk assessment" in proj1.bullets[0]
     assert "NLP summarization of unstructured web data." in proj1.bullets[1]
-    assert proj1.repository_url == "https://github.com/RohitSingh-04"
+    assert proj1.repository_url == "https://github.com/Rohiyaa"
 
     # Verify Musivan live URL association
     musivan_proj = next(p for p in parsed.projects if "Musivan" in p.name)
@@ -637,48 +637,48 @@ def test_specific_git_repo_url_extraction_and_mapping():
     Rohit Singh
     rsingh.py@gmail.com | +91-7409210904 | Bengaluru, India
     Portfolio: https://rohiyaa.pythonanywhere.com/about/devinfo/
-    GitHub: https://github.com/RohitSingh-04 | LinkedIn: https://linkedin.com/in/rohiyaa
+    GitHub: https://github.com/Rohiyaa | LinkedIn: https://linkedin.com/in/rohiyaa
 
     PROJECTS
     Autonomous Risk Agent | LangChain, Local LLMs, SerpApi | GitHub
     • Designed and implemented an agent-based architecture using LangChain and local LLMs.
     • Integrated LLMs with SerpApi for automated risk extraction.
 
-    AI Content Creator (Autonomous Pipeline) | Python, Prompt Engineering, LLMs | github.com/RohitSingh-04/ai-content-creator
+    AI Content Creator (Autonomous Pipeline) | Python, Prompt Engineering, LLMs | github.com/Rohiyaa/ai-content-creator
     • Developed an open-source, multi-step autonomous AI pipeline.
     • Fine-tuned system prompts for reliable text generation.
 
-    Musivan (Cloud Deployment) | Django, PostgreSQL, Docker, AWS EC2 | Live Project | github.com/RohitSingh-04/musivan-backend
+    Musivan (Cloud Deployment) | Django, PostgreSQL, Docker, AWS EC2 | Live Project | github.com/Rohiyaa/musivan-backend
     • Engineered scalable backend architecture utilizing Django and PostgreSQL.
     • Deployed containerized microservices on AWS EC2.
     """
 
     embedded_links = [
         {"text": "Portfolio", "url": "https://rohiyaa.pythonanywhere.com/about/devinfo/"},
-        {"text": "GitHub", "url": "https://github.com/RohitSingh-04"},
+        {"text": "GitHub", "url": "https://github.com/Rohiyaa"},
         {"text": "LinkedIn", "url": "https://linkedin.com/in/rohiyaa"},
-        {"text": "GitHub", "url": "https://github.com/RohitSingh-04/Autonomous-Risk-Agent", "context": "Autonomous Risk Agent LangChain, Local LLMs, SerpApi GitHub"},
+        {"text": "GitHub", "url": "https://github.com/Rohiyaa/Autonomous-Risk-Agent", "context": "Autonomous Risk Agent LangChain, Local LLMs, SerpApi GitHub"},
         {"text": "Live Project", "url": "https://musivan-frontend.vercel.app", "context": "Musivan Cloud Deployment Live Project"}
     ]
 
     parsed = ParserService._deterministic_fallback_parser(raw_sample, embedded_links=embedded_links)
 
     # 1. Profile GitHub URL is user profile, NOT any repo URL
-    assert parsed.profile.github_url == "https://github.com/RohitSingh-04"
+    assert parsed.profile.github_url == "https://github.com/Rohiyaa"
 
     # 2. Autonomous Risk Agent matched embedded repo URL via slug
     proj1 = next(p for p in parsed.projects if "Autonomous Risk" in p.name)
-    assert proj1.repository_url == "https://github.com/RohitSingh-04/Autonomous-Risk-Agent"
+    assert proj1.repository_url == "https://github.com/Rohiyaa/Autonomous-Risk-Agent"
     assert "GitHub" not in proj1.technologies
 
     # 3. AI Content Creator extracted bare repo URL directly from text
     proj2 = next(p for p in parsed.projects if "AI Content Creator" in p.name)
-    assert proj2.repository_url == "https://github.com/RohitSingh-04/ai-content-creator"
+    assert proj2.repository_url == "https://github.com/Rohiyaa/ai-content-creator"
     assert "GitHub" not in proj2.technologies
 
     # 4. Musivan has BOTH repository URL and live URL
     proj3 = next(p for p in parsed.projects if "Musivan" in p.name)
-    assert proj3.repository_url == "https://github.com/RohitSingh-04/musivan-backend"
+    assert proj3.repository_url == "https://github.com/Rohiyaa/musivan-backend"
     assert proj3.project_url == "https://musivan-frontend.vercel.app"
     assert "Live Project" not in proj3.technologies
     assert "GitHub" not in proj3.technologies
@@ -723,7 +723,7 @@ def test_resume_generator_selective_projects_and_skills():
                 "description": "LangChain-based autonomous data extraction and risk assessment.",
                 "technologies": ["LangChain", "Local LLMs", "SerpApi", "Python"],
                 "project_url": "",
-                "repository_url": "https://github.com/RohitSingh-04/Autonomous-Risk-Agent",
+                "repository_url": "https://github.com/Rohiyaa/Autonomous-Risk-Agent",
                 "bullets": ["Orchestrated agentic workflows for automated NLP risk analysis."]
             },
             {
@@ -731,7 +731,7 @@ def test_resume_generator_selective_projects_and_skills():
                 "description": "Autonomous multi-step pipeline utilizing local LLMs and Kokoro TTS.",
                 "technologies": ["Python", "Prompt Engineering", "LLMs", "Dolphin3"],
                 "project_url": "",
-                "repository_url": "https://github.com/RohitSingh-04/ai-content-creator",
+                "repository_url": "https://github.com/Rohiyaa/ai-content-creator",
                 "bullets": ["Developed media generation pipelines with prompt engineering."]
             },
             {
@@ -739,7 +739,7 @@ def test_resume_generator_selective_projects_and_skills():
                 "description": "Scalable audio streaming architecture on AWS EC2.",
                 "technologies": ["Django", "PostgreSQL", "Docker", "AWS EC2"],
                 "project_url": "https://musivan-frontend.vercel.app",
-                "repository_url": "https://github.com/RohitSingh-04/musivan-backend",
+                "repository_url": "https://github.com/Rohiyaa/musivan-backend",
                 "bullets": ["Containerized microservices using Docker on AWS EC2."]
             }
         ],
@@ -900,7 +900,7 @@ def test_resume_generator_non_tech_analyst_role_tailoring():
                 "description": "LangChain-based data extraction and risk anomaly detection pipeline.",
                 "technologies": ["Python", "LangChain", "SQL", "Risk Analysis"],
                 "project_url": "",
-                "repository_url": "https://github.com/RohitSingh-04/Autonomous-Risk-Agent",
+                "repository_url": "https://github.com/Rohiyaa/Autonomous-Risk-Agent",
                 "bullets": ["Evaluated unstructured datasets to classify compliance risk."]
             },
             {
@@ -908,7 +908,7 @@ def test_resume_generator_non_tech_analyst_role_tailoring():
                 "description": "Scalable audio streaming architecture on AWS EC2.",
                 "technologies": ["Django", "PostgreSQL", "Docker", "AWS EC2"],
                 "project_url": "https://musivan-frontend.vercel.app",
-                "repository_url": "https://github.com/RohitSingh-04/musivan-backend",
+                "repository_url": "https://github.com/Rohiyaa/musivan-backend",
                 "bullets": ["Containerized microservices using Docker on AWS EC2."]
             }
         ],
@@ -1055,7 +1055,7 @@ def test_resume_export_hyperlinks_in_pdf_and_docx():
             phone="+91-7409210904",
             location="Bengaluru, India",
             portfolio_url="https://rohiyaa.pythonanywhere.com/about/devinfo/",
-            github_url="https://github.com/RohitSingh-04",
+            github_url="https://github.com/Rohiyaa",
             linkedin_url="https://linkedin.com/in/rohiyaa"
         ),
         summary="Specialized in building autonomous agentic AI workflows and scalable backend systems.",
@@ -1068,7 +1068,7 @@ def test_resume_export_hyperlinks_in_pdf_and_docx():
                 name="Autonomous Risk Agent",
                 description="Agent-based architecture using LangChain.",
                 technologies=["Python", "LangChain", "SerpApi"],
-                repository_url="https://github.com/RohitSingh-04/Autonomous-Risk-Agent",
+                repository_url="https://github.com/Rohiyaa/Autonomous-Risk-Agent",
                 project_url="",
                 bullets=["Automated unstructured data extraction."]
             ),
@@ -1076,7 +1076,7 @@ def test_resume_export_hyperlinks_in_pdf_and_docx():
                 name="Musivan (Cloud Deployment)",
                 description="Distributed music platform architecture on AWS.",
                 technologies=["Django", "PostgreSQL", "Docker", "AWS EC2"],
-                repository_url="https://github.com/RohitSingh-04/musivan-backend",
+                repository_url="https://github.com/Rohiyaa/musivan-backend",
                 project_url="https://musivan-frontend.vercel.app",
                 bullets=["Containerized services on AWS."]
             )
@@ -1110,8 +1110,8 @@ def test_resume_export_hyperlinks_in_pdf_and_docx():
     assert "https://rohiyaa.pythonanywhere.com/about/devinfo/" in extracted_uris
 
     # Assert Project Repository & Live URLs are embedded
-    assert "https://github.com/RohitSingh-04/Autonomous-Risk-Agent" in extracted_uris
-    assert "https://github.com/RohitSingh-04/musivan-backend" in extracted_uris
+    assert "https://github.com/Rohiyaa/Autonomous-Risk-Agent" in extracted_uris
+    assert "https://github.com/Rohiyaa/musivan-backend" in extracted_uris
     assert "https://musivan-frontend.vercel.app" in extracted_uris
 
     # 2. Verify DOCX Generation & Clickable Hyperlinks
@@ -1124,8 +1124,8 @@ def test_resume_export_hyperlinks_in_pdf_and_docx():
 
     assert "mailto:rsingh.py@gmail.com" in docx_target_uris
     assert "https://rohiyaa.pythonanywhere.com/about/devinfo/" in docx_target_uris
-    assert "https://github.com/RohitSingh-04/Autonomous-Risk-Agent" in docx_target_uris
-    assert "https://github.com/RohitSingh-04/musivan-backend" in docx_target_uris
+    assert "https://github.com/Rohiyaa/Autonomous-Risk-Agent" in docx_target_uris
+    assert "https://github.com/Rohiyaa/musivan-backend" in docx_target_uris
     assert "https://musivan-frontend.vercel.app" in docx_target_uris
 
 
